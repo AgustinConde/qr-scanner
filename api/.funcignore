@@ -1,0 +1,7 @@
+*.ts
+*.tsx
+node_modules/
+.git/
+.vscode/
+local.settings.json
+prisma/
