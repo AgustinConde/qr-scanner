@@ -17,9 +17,9 @@ if (-not (Test-Path $secretsBase)) {
 
 function Copy-Required($src, $dest, $label) {
     if (-not (Test-Path $src)) {
-        throw "Falta archivo de plantilla para $label: $src"
+        throw "Falta archivo de plantilla para ${label}: ${src}"
     }
-    if (Test-Path $dest -and -not $Force) {
+    if ((Test-Path $dest) -and (-not $Force)) {
         Write-Host "[use-env] Ya existe $dest, usa -Force para sobrescribir." -ForegroundColor Yellow
         return
     }
