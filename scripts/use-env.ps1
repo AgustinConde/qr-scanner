@@ -20,7 +20,7 @@ function Resolve-Source($base, $preferred, $label) {
     if (Test-Path $preferredPath) {
         return $preferredPath
     }
-    throw "Falta archivo de secretos para ${label}: $preferredPath (copia el .example y quita la extension)"
+    throw "Falta archivo de secretos para ${label}: $preferredPath (crea otro archivo sin el '.example' tomando de referencia el de ejemplo)"
 }
 
 function Copy-Required($src, $dest) {
