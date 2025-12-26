@@ -1,0 +1,7 @@
+# Variables comunes para despliegue en Azure (ajusta a tu suscripción)
+$Env:WEB_PORT = "80"
+$Env:API_PORT = "80"
+$Env:AZURE_SUBSCRIPTION = "<subscription-id>"
+$Env:AZURE_RESOURCE_GROUP = "<resource-group>"
+$Env:FUNCTIONAPP_NAME = "<functionapp-name>"
+$Env:STATICWEBAPP_NAME = "<static-web-app-name>"

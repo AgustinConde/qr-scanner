@@ -1,0 +1,8 @@
+# Variables de conveniencia para desarrollo local
+$Env:WEB_PORT = "5173"
+$Env:API_PORT = "7071"
+# Opcional: completar si quieres exportarlos a la sesión
+#$Env:VITE_B2C_TENANT_NAME = "your-tenant.b2clogin.com"
+#$Env:VITE_B2C_CLIENT_ID = "your-client-id"
+#$Env:VITE_B2C_POLICY = "your-policy"
+#$Env:VITE_API_AUDIENCE = "api://your-api-client-id"
