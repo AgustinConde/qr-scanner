@@ -4,13 +4,17 @@ Aplicativo QR Scanner multi-plataforma (PWA + Azure Functions + Postgres).
 
 ## Setup rápido (Windows)
 
-1) Copia variables de ejemplo a archivos reales (elige entorno: local o azure):
+1) Prepara secretos (elige entorno: local o azure):
+
+- Copia cada *.example en `config/secrets/<env>/` a un archivo sin la extensión .example y completa los valores reales (p. ej. frontend.env, api.env, functions.local.settings.json).
+
+Luego copia a las rutas de ejecución:
 
 ```
 pwsh ./scripts/use-env.ps1 -Env local
 ```
 
-Opciones: `-Env azure` copia las plantillas de `config/secrets/azure`; `-Force` sobrescribe; `-LoadProfile` carga `config/environments/<env>.ps1` si existe. Esto genera `frontend/.env`, `api/.env` y `api/local.settings.json`. Edita los valores.
+Opciones: `-Env azure` usa `config/secrets/azure`; `-Force` sobrescribe; `-LoadProfile` carga `config/environments/<env>.ps1` si existe. Esto genera `frontend/.env`, `api/.env` y `api/local.settings.json` a partir de los archivos reales (no de las .example).
 
 2) Instala dependencias:
 

@@ -15,10 +15,15 @@ if (-not (Test-Path $secretsBase)) {
     throw "No existe el directorio de secrets: $secretsBase"
 }
 
-function Copy-Required($src, $dest, $label) {
-    if (-not (Test-Path $src)) {
-        throw "Falta archivo de plantilla para ${label}: ${src}"
+function Resolve-Source($base, $preferred, $label) {
+    $preferredPath = Join-Path $base $preferred
+    if (Test-Path $preferredPath) {
+        return $preferredPath
     }
+    throw "Falta archivo de secretos para ${label}: $preferredPath (copia el .example y quita la extension)"
+}
+
+function Copy-Required($src, $dest) {
     if ((Test-Path $dest) -and (-not $Force)) {
         Write-Host "[use-env] Ya existe $dest, usa -Force para sobrescribir." -ForegroundColor Yellow
         return
@@ -29,13 +34,16 @@ function Copy-Required($src, $dest, $label) {
 }
 
 if (-not $SkipFrontend) {
-    Copy-Required (Join-Path $secretsBase "frontend.env.example") (Join-Path $root "frontend/.env") "frontend"
+    $frontendSrc = Resolve-Source $secretsBase "frontend.env" "frontend"
+    Copy-Required $frontendSrc (Join-Path $root "frontend/.env")
 }
 
 if (-not $SkipApi) {
-    Copy-Required (Join-Path $secretsBase "api.env.example") (Join-Path $root "api/.env") "api env"
-    $functionsTemplate = if ($Env -eq "local") { "functions.local.settings.json.example" } else { "functions.appsettings.azure.example" }
-    Copy-Required (Join-Path $secretsBase $functionsTemplate) (Join-Path $root "api/local.settings.json") "functions settings"
+    $apiSrc = Resolve-Source $secretsBase "api.env" "api env"
+    Copy-Required $apiSrc (Join-Path $root "api/.env")
+    $functionsPreferred = if ($Env -eq "local") { "functions.local.settings.json" } else { "functions.appsettings.azure.json" }
+    $functionsSrc = Resolve-Source $secretsBase $functionsPreferred "functions settings"
+    Copy-Required $functionsSrc (Join-Path $root "api/local.settings.json")
 }
 
 if ($LoadProfile) {
